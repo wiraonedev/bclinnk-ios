@@ -2016,7 +2016,7 @@
         svg: '<circle cx="11" cy="11" r="7"/><path d="M12 12l7.5 7.5"/><path d="M11 8v3l2.2 1.2"/>'
       },
       {
-        name: 'Payment',
+        name: 'Payment Gateway',
         sub: 'Payment Processing',
         svg: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M15 14h3"/>'
       },
@@ -2026,7 +2026,7 @@
         svg: '<path d="M9 12l2.2 2.2L16.5 9"/><rect x="3.5" y="4.5" width="17" height="15" rx="2"/>'
       },
       {
-        name: 'Reservation System',
+        name: 'Reservation Management',
         sub: 'Booking Management',
         svg: '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 9.5h18"/>'
       }
