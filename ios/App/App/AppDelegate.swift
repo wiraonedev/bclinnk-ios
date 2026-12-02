@@ -47,13 +47,32 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 import WebKit
 
 class BCLViewController: CAPBridgeViewController {
+    private let refreshControl = UIRefreshControl()
+
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        if let wv = webView {
+            // HIG Designing for iOS: dukung gestur swipe-to-go-back & safe area
+            wv.allowsBackForwardNavigationGestures = true
+            wv.allowsLinkPreview = true
+            wv.scrollView.contentInsetAdjustmentBehavior = .automatic
+
+            // Native iOS Pull-to-Refresh
+            refreshControl.addTarget(self, action: #selector(handlePullToRefresh(_:)), for: .valueChanged)
+            wv.scrollView.refreshControl = refreshControl
+        }
         guard let url = Bundle.main.url(forResource: "app-patch", withExtension: "js", subdirectory: "public")
                 ?? Bundle.main.url(forResource: "app-patch", withExtension: "js"),
               let source = try? String(contentsOf: url, encoding: .utf8),
               let controller = webView?.configuration.userContentController else { return }
         controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: false))
         controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+    }
+
+    @objc private func handlePullToRefresh(_ sender: UIRefreshControl) {
+        webView?.reload()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak sender] in
+            sender?.endRefreshing()
+        }
     }
 }

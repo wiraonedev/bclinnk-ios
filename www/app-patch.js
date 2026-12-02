@@ -2056,6 +2056,22 @@
 
     var h1 = parent.querySelector('h1');
     parent.insertBefore(box, h1 || form);
+
+    // Tambahan kepatuhan App Store (Guideline 5.1.1 & 1.5): tautan Privacy Policy & Support mudah diakses di dalam app
+    if (!document.getElementById('bcl-ios-legal-links')) {
+      var legal = document.createElement('div');
+      legal.id = 'bcl-ios-legal-links';
+      legal.style.cssText = 'margin:16px auto 8px;text-align:center;font-size:12px;line-height:1.6;color:#64748b;padding-bottom:env(safe-area-inset-bottom,0px);';
+      legal.innerHTML =
+        '<a href="https://bclinnk.com/privacy-policy" target="_blank" rel="noopener" style="color:#475569;text-decoration:underline;margin:0 8px;">Privacy Policy</a>' +
+        '<span>&bull;</span>' +
+        '<a href="https://bclinnk.com/contact" target="_blank" rel="noopener" style="color:#475569;text-decoration:underline;margin:0 8px;">Support</a>';
+      if (form && form.parentNode) {
+        form.parentNode.appendChild(legal);
+      } else {
+        parent.appendChild(legal);
+      }
+    }
   }
 
   function domFixes() {
